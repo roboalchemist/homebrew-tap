@@ -1,26 +1,26 @@
 class Any2md < Formula
-  desc "Convert any media, document, or data format to markdown — local AI on Apple Silicon"
+  desc "Convert any media, document, or data format to markdown, locally"
   homepage "https://github.com/roboalchemist/any2md"
-  url "https://github.com/roboalchemist/any2md/archive/refs/tags/v0.3.4.tar.gz"
-  sha256 "d1d0dd4fcda63ba692807ec60526bb352745a9151aa5c2a7ab1b2aa1adc0187f"
+  url "https://github.com/roboalchemist/any2md/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "727009265850a1b1f7fe4fb24ddb102d15960d9e4abf5f315ece509385eb2d7f"
   license "MIT"
 
   depends_on "python@3.12"
   depends_on "uv"
 
   def install
-    python = Formula["python@3.12"].opt_bin/"python3.12"
-    uv = Formula["uv"].opt_bin/"uv"
+    python = formula_opt_bin("python@3.12")/"python3.12"
+    uv = formula_opt_bin("uv")/"uv"
 
     # Install typer and all transitive deps to libexec/vendor
     system uv, "pip", "install",
            "--python=#{python}",
            "--target=#{libexec}/vendor",
-           "typer>=0.9.0",
+           "typer>=0.27.3",
            "typing-extensions"
 
     # Install the package itself
-    libexec.install Dir["src/any2md"]
+    libexec.install "src/any2md"
 
     # Create wrapper script
     (bin/"any2md").write <<~EOS
