@@ -5,21 +5,21 @@
 class KvmCli < Formula
   desc "Agent-first CLI for GL.iNet / PiKVM remote KVMs, VNC, and RustDesk"
   homepage "https://github.com/roboalchemist/kvm-cli"
-  version "0.6.0"
+  version "0.7.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/roboalchemist/kvm-cli/releases/download/v0.6.0/kvm-cli_0.6.0_darwin_amd64.tar.gz"
-      sha256 "2256e0e38ce4086285b556046d0bc1241f5d93753d1704b9fe1c266b59a4e4f3"
+      url "https://github.com/roboalchemist/kvm-cli/releases/download/v0.7.0/kvm-cli_0.7.0_darwin_amd64.tar.gz"
+      sha256 "ddb14dd776491d144852df01b4a66b5f5dbdd6ec889d2cb31e0c5760dea230d7"
 
       define_method(:install) do
         bin.install "kvm-cli"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/roboalchemist/kvm-cli/releases/download/v0.6.0/kvm-cli_0.6.0_darwin_arm64.tar.gz"
-      sha256 "1d855e8c8bf50bed55405f7b376ff2c0a180887ab9ac7ba1db36fa65cc2f618a"
+      url "https://github.com/roboalchemist/kvm-cli/releases/download/v0.7.0/kvm-cli_0.7.0_darwin_arm64.tar.gz"
+      sha256 "6dbef5b54f4668f9184597ac62ed162f079de6fc4729ad9a84676154e6c443fb"
 
       define_method(:install) do
         bin.install "kvm-cli"
@@ -29,15 +29,15 @@ class KvmCli < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/roboalchemist/kvm-cli/releases/download/v0.6.0/kvm-cli_0.6.0_linux_amd64.tar.gz"
-      sha256 "267729492d9fa4e3934444827f7a2e3737d7ca858c346225734c2ef6d4f40eb7"
+      url "https://github.com/roboalchemist/kvm-cli/releases/download/v0.7.0/kvm-cli_0.7.0_linux_amd64.tar.gz"
+      sha256 "38a864baf1c1339687f8b5f604293ba95582a2806154ca0433755e9349091ff9"
       define_method(:install) do
         bin.install "kvm-cli"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/roboalchemist/kvm-cli/releases/download/v0.6.0/kvm-cli_0.6.0_linux_arm64.tar.gz"
-      sha256 "075682a2bd636ed00b38eeaa8ad1d6445523e9785e7aa41cd888165d6208962c"
+      url "https://github.com/roboalchemist/kvm-cli/releases/download/v0.7.0/kvm-cli_0.7.0_linux_arm64.tar.gz"
+      sha256 "20f951b894b070648f09d47495536dd49ee703b802f7c7876973dd9caa11cd3e"
       define_method(:install) do
         bin.install "kvm-cli"
       end
